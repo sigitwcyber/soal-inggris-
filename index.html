@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexEnglish - Premium Learning Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2 rounded-xl shadow-md shadow-blue-500/20">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">ApexEnglish</span>
+                <span class="text-xs font-semibold px-2 py-0.5 bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 rounded-full">Intermediate</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-all">
+                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+                <div class="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+                        U
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+        
+        <section id="dashboard-view" class="space-y-8">
+            <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-blue-600/20 rounded-full blur-3xl"></div>
+                <div class="absolute -right-20 -bottom-20 w-60 h-60 bg-indigo-600/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 max-w-2xl">
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Welcome back, Learner! 👋</h1>
+                    <p class="text-slate-300 text-sm sm:text-base mb-6">Siap meningkatkan kemampuan Bahasa Inggris intermediatemu hari ini? Hadapi 30 tantangan kurasi dari berbagai topik esensial.</p>
+                    <button onclick="startQuiz()" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 group">
+                        Start Practice Session
+                        <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl">
+                        <i class="fa-solid fa-star text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Highest Score</p>
+                        <h3 id="stat-high-score" class="text-xl font-bold">0%</h3>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-xl">
+                        <i class="fa-solid fa-fire text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Attempts</p>
+                        <h3 id="stat-attempts" class="text-xl font-bold">0 times</h3>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-xl">
+                        <i class="fa-solid fa-layer-group text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Question Pool</p>
+                        <h3 class="text-xl font-bold">30 Items</h3>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-xl">
+                        <i class="fa-solid fa-trophy text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Global Rank</p>
+                        <h3 id="stat-rank" class="text-xl font-bold">Unranked</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-blue-500"></i> Syllabus Breakdown
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-sm font-medium">Grammar & Tenses</span>
+                            <span class="text-xs px-2 py-1 bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 rounded-md font-semibold">Intermediate</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-sm font-medium">Vocabulary & Synonyms</span>
+                            <span class="text-xs px-2 py-1 bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 rounded-md font-semibold">Lexical Resource</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-sm font-medium">Reading Comprehension</span>
+                            <span class="text-xs px-2 py-1 bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 rounded-md font-semibold">Contextual Analysis</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-sm font-medium">Short Conversation</span>
+                            <span class="text-xs px-2 py-1 bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 rounded-md font-semibold">Situational</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-history text-indigo-500"></i> Recent History
+                    </h2>
+                    <div id="history-container" class="space-y-3 flex-grow overflow-y-auto max-h-[180px] pr-1">
+                        <p class="text-sm text-slate-400 dark:text-slate-500 text-center py-6">Belum ada riwayat pengerjaan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz-view" class="hidden max-w-3xl mx-auto space-y-6">
+            <div class="flex items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center gap-3 flex-grow">
+                    <span id="question-counter" class="text-sm font-bold text-blue-600 dark:text-blue-400 whitespace-nowrap">Q. 1/30</span>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 px-3 py-1.5 rounded-xl font-bold text-sm border border-amber-200/50 dark:border-amber-900/50">
+                    <i class="fa-regular fa-clock animate-pulse"></i>
+                    <span id="timer-display">20:00</span>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden transition-all duration-300">
+                <div class="px-6 pt-6 flex justify-between items-center">
+                    <span id="question-tag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 rounded-md">
+                        Grammar
+                    </span>
+                    <span class="text-xs text-slate-400">Medium Level</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <div id="reading-context-box" class="hidden bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-800 text-sm leading-relaxed max-h-48 overflow-y-auto italic text-slate-600 dark:text-slate-400">
+                        </div>
+
+                    <h2 id="question-text" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-snug">
+                        Loading question...
+                    </h2>
+
+                    <div id="options-container" class="grid grid-cols-1 gap-3 pt-2">
+                        </div>
+                </div>
+
+                <div id="explanation-box" class="hidden border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 p-6 space-y-3">
+                    <div class="flex items-center gap-2 font-bold text-sm" id="explanation-title">
+                        </div>
+                    <p id="explanation-text" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-7">
+                        Explanation details...
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+                <button onclick="confirmExit()" class="px-4 py-2.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-all font-medium text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left-with-line"></i> Quit Session
+                </button>
+                <button id="next-btn" onclick="nextQuestion()" disabled class="px-6 py-3 bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-semibold rounded-xl transition-all flex items-center gap-2 cursor-not-allowed">
+                    Next Question <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="results-view" class="hidden max-w-md mx-auto bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl text-center space-y-6">
+            <div class="w-24 h-24 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner relative">
+                <i class="fa-solid fa-trophy"></i>
+                <div class="absolute -inset-1 rounded-full bg-blue-500/10 animate-ping -z-10"></div>
+            </div>
+
+            <div class="space-y-1">
+                <h2 class="text-2xl font-bold tracking-tight">Quiz Completed!</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Berikut rangkuman performa belajarmu:</p>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl grid grid-cols-2 gap-4 border border-slate-100 dark:border-slate-800">
+                <div class="text-center border-r border-slate-200 dark:border-slate-800">
+                    <p class="text-3xl font-extrabold text-blue-600 dark:text-blue-400" id="result-score">0</p>
+                    <p class="text-xs text-slate-400 font-medium mt-1">Final Score</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-3xl font-extrabold text-slate-800 dark:text-slate-200" id="result-accuracy">0/0</p>
+                    <p class="text-xs text-slate-400 font-medium mt-1">Correct Answers</p>
+                </div>
+            </div>
+
+            <div id="result-badge" class="py-2 px-4 rounded-xl text-sm font-semibold inline-block">
+                </div>
+
+            <div class="text-left text-xs text-slate-500 dark:text-slate-400 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+                <div class="flex justify-between"><span>Time Elapsed:</span> <span id="result-time" class="font-semibold text-slate-700 dark:text-slate-300">00:00</span></div>
+                <div class="flex justify-between"><span>Syllabus Target:</span> <span class="font-semibold text-slate-700 dark:text-slate-300">CEFR B1-B2 Standard</span></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="startQuiz()" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-md transition-all text-sm">
+                    Retake Quiz
+                </button>
+                <button onclick="showDashboard()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl transition-all text-sm">
+                    Back to Dashboard
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 transition-colors text-center text-xs text-slate-400 dark:text-slate-500">
+        &copy; 2026 ApexEnglish Learning System. Handcrafted for Premium Education Experience.
+    </footer>
+
+    <script>
+        const AudioFX = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            playCorrect() {
+                this.init();
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                // Play chord progression (C5 -> E5)
+                osc.frequency.setValueAtTime(523.25, this.ctx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, this.ctx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.3);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.3);
+            },
+            playWrong() {
+                this.init();
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                // Play standard low thud error freq
+                osc.frequency.setValueAtTime(180, this.ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(120, this.ctx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.25);
+            }
+        };
+    </script>
+
+    <script>
+        // ================= 30 INTERMEDIATE QUESTIONS DATABASE =================
+        const questionPool = [
+            {
+                category: "Grammar",
+                question: "If I _____ enough money, I would buy a new laptop.",
+                options: ["have", "had", "will have", "has"],
+                correct: 1,
+                explanation: "Ini adalah Conditional Sentence Type 2 (khayalan/kondisi saat ini tidak terpenuhi). Formulanya: If + Simple Past (had), Subject + would + Verb 1."
+            },
+            {
+                category: "Fill in the blank",
+                question: "She has been studying English _____ three years.",
+                options: ["since", "for", "during", "from"],
+                correct: 1,
+                explanation: "'For' digunakan untuk menunjukkan durasi waktu (length of period), sedangkan 'since' menunjukkan awal mula waktu spesifik."
+            },
+            {
+                category: "Reading Comprehension",
+                context: "The International Space Station (ISS) orbits Earth at an altitude of approximately 400 kilometers. Traveling at a speed of 28,000 km/h, it completes an orbit every 90 minutes. Scientists onboard conduct unique microgravity experiments that are impossible to duplicate on Earth.",
+                question: "Based on the text, why do scientists perform experiments on the ISS?",
+                options: [
+                    "Because it is closer to the sun.",
+                    "To take advantage of the environment's unique microgravity.",
+                    "Because it travels extremely fast around Earth.",
+                    "To monitor the exact altitude of 400 kilometers."
+                ],
+                correct: 1,
+                explanation: "Sesuai kalimat terakhir teks, ilmuwan melakukan riset di sana karena adanya kondisi gravitasi mikro unik yang tidak bisa dibuat ulang di Bumi."
+            },
+            {
+                category: "Tenses",
+                question: "By the time the manager arrived at the conference hall, the keynote speaker _____ presenting.",
+                options: ["already started", "has already started", "had already started", "is already starting"],
+                correct: 2,
+                explanation: "Gunakan Past Perfect Tense ('had started') untuk aksi yang telah selesai terjadi sebelum aksi masa lalu lain terjadi ('arrived')."
+            },
+            {
+                category: "Synonym & Antonym",
+                question: "What is the closest synonym to the underlined word: 'The company needs to adopt a more <u>pragmatic</u> approach to cutting costs.'",
+                options: ["Idealistic", "Practical", "Aggressive", "Temporary"],
+                correct: 1,
+                explanation: "'Pragmatic' berarti bersikap realistis, praktis, dan berdasarkan kenyataan di lapangan ketimbang teori idealistis."
+            },
+            {
+                category: "Short Conversation",
+                question: "Mark: 'I’m dynamic, but I feel totally overwhelmed by this project.' \nSarah: 'If I were in your shoes, I _____ some tasks to the team.'",
+                options: ["will delegate", "would delegate", "delegated", "have delegated"],
+                correct: 1,
+                explanation: "Frasa 'If I were in your shoes' merupakan pengandaian tipe 2, maka pasangannya menggunakan 'would + bare infinitive'."
+            },
+            {
+                category: "Vocabulary",
+                question: "The newly implemented corporate strategy was so _____ that no employees could understand its actual goals.",
+                options: ["transparent", "lucid", "ambiguous", "straightforward"],
+                correct: 2,
+                explanation: "'Ambiguous' berarti memiliki makna ganda atau tidak jelas, sehingga sangat logis jika karyawan tidak bisa memahami tujuannya."
+            },
+            {
+                category: "Grammar",
+                question: "The teacher made all the students _____ their essays from scratch because of massive plagiarism.",
+                options: ["rewrite", "to rewrite", "rewriting", "rewritten"],
+                correct: 0,
+                explanation: "Kata kerja 'make' (causative verb) bermakna memaksa diikuti objek dan bare infinitive (Verb 1 tanpa 'to')."
+            },
+            {
+                category: "Tenses",
+                question: "We can't use the main laboratory right now because it _____ renovated for next week's grand audit.",
+                options: ["is renovating", "is being renovated", "has renovated", "was renovated"],
+                correct: 1,
+                explanation: "Konteks kalimat menunjukkan kalimat pasif yang sedang berlangsung sekarang (Present Continuous Passive): am/is/are + being + Verb 3."
+            },
+            {
+                category: "Reading Comprehension",
+                context: "Coffee production relies heavily on stable weather conditions. Due to recent climate instability, major exporting countries in South America have experienced unseasonal frost and prolonged droughts, severely limiting premium Arabica bean yields globally.",
+                question: "What is the primary factor disrupting the international supply of premium Arabica beans?",
+                options: [
+                    "A massive drop in global consumption.",
+                    "Unpredictable climate and unstable weather conditions.",
+                    "New trade regulations in South America.",
+                    "The high price of processing machinery."
+                ],
+                correct: 1,
+                explanation: "Teks menyatakan ketidakstabilan cuaca (frost dan kekeringan) sebagai penyebab utama turunnya pasokan biji kopi Arabika premium."
+            },
+            {
+                category: "Synonym & Antonym",
+                question: "Identify the antonym of the word <b>'Scarcity'</b>.",
+                options: ["Shortage", "Abundance", "Poverty", "Deficit"],
+                correct: 1,
+                explanation: "'Scarcity' berarti kelangkaan/kekurangan. Lawan kata (antonym) yang tepat adalah 'Abundance' yang berarti kelimpahan."
+            },
+            {
+                category: "Grammar",
+                question: "Hardly _____ entered the classroom when the exam bell rang unexpectedly.",
+                options: ["had the teacher", "the teacher had", "has the teacher", "the teacher has"],
+                correct: 0,
+                explanation: "Ketika kalimat diawali ekspresi negatif seperti 'Hardly', struktur kalimat mengalami inversi (pola tanya): Hardly + had + subject + Verb 3."
+            },
+            {
+                category: "Vocabulary",
+                question: "The doctor recommended a strict diet regimen to _____ the painful symptoms of his chronic acid reflux.",
+                options: ["aggravate", "alleviate", "intensify", "trigger"],
+                correct: 1,
+                explanation: "'Alleviate' berarti meredakan atau meringankan penderitaan/gejala penyakit. Pilihan lain bermakna memperparah."
+            },
+            {
+                category: "Fill in the blank",
+                question: "I am looking forward to _____ my new colleagues at the international branch tomorrow morning.",
+                options: ["meet", "meeting", "be meeting", "met"],
+                correct: 1,
+                explanation: "Frasa 'look forward to' adalah phrasal verb yang berpasangan wajib dengan Gerund (Verb-ing)."
+            },
+            {
+                category: "Short Conversation",
+                question: "David: 'Did you enjoy the concert last night?' \nLeo: 'Not really. It was _____ noisy that I ended up getting a terrible headache.'",
+                options: ["such", "so", "very", "too much"],
+                correct: 1,
+                explanation: "Pola kalimat ini menggunakan 'so + adjective + that'. Kata 'noisy' merupakan kata sifat, jadi menggunakan 'so'."
+            },
+            {
+                category: "Tenses",
+                question: "This time next week, they _____ across the Atlantic on their way to the global education summit.",
+                options: ["will fly", "are flying", "will be flying", "will have flown"],
+                correct: 2,
+                explanation: "Keterangan 'This time next week' (waktu spesifik di masa depan) membutuhkan Future Continuous Tense (will + be + Verb-ing)."
+            },
+            {
+                category: "Grammar",
+                question: "The financial documents, _____ were carefully analyzed by the internal auditor, revealed no major errors.",
+                options: ["which", "who", "whom", "that"],
+                correct: 0,
+                explanation: "Relative pronoun 'which' digunakan untuk merujuk pada benda/non-manusia dalam non-defining relative clause (menggunakan koma)."
+            },
+            {
+                category: "Vocabulary",
+                question: "Despite facing multiple severe rejections early on, her _____ spirit kept her pursuing her dream of writing.",
+                options: ["vulnerable", "indomitable", "lethargic", "apathetic"],
+                correct: 1,
+                explanation: "'Indomitable' bermakna semangat yang gigih, tidak mudah menyerah, dan tidak terkalahkan oleh rintangan."
+            },
+            {
+                category: "Reading Comprehension",
+                context: "The concept of remote working expanded tremendously post-2020. Companies observed reduced operational overheads, while employees reported zero commuting stress. However, challenges regarding blurring lines between personal life and work hours continue to persist.",
+                question: "According to the text, what remains a persistent challenge of working remotely?",
+                options: [
+                    "An increase in office overhead costs.",
+                    "Difficulty dealing with commuting anxiety.",
+                    "The overlap between personal life boundaries and professional hours.",
+                    "A total decline in overall employee efficiency."
+                ],
+                correct: 2,
+                explanation: "Teks menyebut tantangan utama yang bertahan lama adalah mengaburnya batasan antara kehidupan pribadi dan jam kerja."
+            },
+            {
+                category: "Tenses",
+                question: "She left the office early because she _____ an agonizing migraine all afternoon.",
+                options: ["has had", "was having", "had had", "is having"],
+                correct: 2,
+                explanation: "Gunakan Past Perfect Tense ('had had') untuk memperjelas bahwa sakit migrain terjadi mendahului aksi pulang ('left')."
+            },
+            {
+                category: "Grammar",
+                question: "I would rather you _____ anyone about our confidential business strategy meeting.",
+                options: ["don't tell", "not to tell", "didn't tell", "hadn't told"],
+                correct: 2,
+                explanation: "Pola 'would rather + subject + Simple Past' digunakan untuk menyatakan preferensi atas situasi saat ini/masa depan (unreal present preference)."
+            },
+            {
+                category: "Vocabulary",
+                question: "The witness provided a very _____ account of the incident, leaving out no specific descriptive elements.",
+                options: ["vague", "ambiguous", "vivid", "obscure"],
+                correct: 2,
+                explanation: "'Vivid' berarti sangat jelas, mendetail, dan hidup. Sangat cocok dengan kelanjutan kalimat 'leaving out no specific elements'."
+            },
+            {
+                category: "Synonym & Antonym",
+                question: "Find the closest synonym for the word: <b>'Meticulous'</b>.",
+                options: ["Careless", "Thorough", "Hasty", "Indifferent"],
+                correct: 1,
+                explanation: "'Meticulous' memiliki makna sangat teliti, cermat, detail, dan komprehensif yang bersinonim dengan kata 'Thorough'."
+            },
+            {
+                category: "Fill in the blank",
+                question: "They managed to complete the rigorous mountain hike _____ the hazardous weather conditions.",
+                options: ["although", "despite", "in spite", "even though"],
+                correct: 1,
+                explanation: "'Despite' merupakan preposisi yang diikuti oleh kata benda/noun phrase ('the hazardous weather conditions') tanpa 'to'."
+            },
+            {
+                category: "Short Conversation",
+                question: "Manager: 'Why did the deal fall through?' \nSupervisor: 'We failed to negotiate effectively; we wish we _____ their initial terms.'",
+                options: ["accepted", "have accepted", "had accepted", "would accept"],
+                correct: 2,
+                explanation: "Penyesalan atas masa lalu (Past Wish) dinyatakan menggunakan rumus Wish + Subject + Past Perfect ('had accepted')."
+            },
+            {
+                category: "Grammar",
+                question: "Not only _____ the championship, but he also broke the longstanding national high-jump record.",
+                options: ["he won", "did he win", "has he won", "won he"],
+                correct: 1,
+                explanation: "Inversi terjadi jika kalimat diawali korelasi negatif 'Not only'. Dibutuhkan kata kerja bantu auxiliaries seperti 'did' + Subject + Verb 1."
+            },
+            {
+                category: "Vocabulary",
+                question: "The volcanic eruption caused widespread devastation, forcing thousands of residents to _____ their ancestral homes.",
+                options: ["cherish", "evacuate", "renovate", "reclaim"],
+                correct: 1,
+                explanation: "'Evacuate' berarti mengosongkan atau mengungsi dari suatu area berbahaya demi keselamatan jiwa."
+            },
+            {
+                category: "Tenses",
+                question: "By the end of this current fiscal year, our organization _____ over 10,000 global trees.",
+                options: ["will plant", "will have planted", "is going to plant", "will be planting"],
+                correct: 1,
+                explanation: "Penanda waktu 'By the end of...' menunjukkan aksi yang diproyeksikan telah rampung di masa depan, menggunakan Future Perfect Tense."
+            },
+            {
+                category: "Fill in the blank",
+                question: "The judicial committee decided to dismiss the case due to a total lack of _____ evidence.",
+                options: ["unreliable", "substantial", "superficial", "hypothetical"],
+                correct: 1,
+                explanation: "'Substantial evidence' berarti bukti kuat/nyata. Kasus dihentikan karena tidak adanya bukti yang kuat tersebut."
+            },
+            {
+                category: "Grammar",
+                question: "The chief executive officer, along with his top senior executive assistants, _____ attending the emergency gala tonight.",
+                options: ["is", "are", "were", "have been"],
+                correct: 0,
+                explanation: "Subjek utama kalimat dipisahkan frasa penyerta 'along with'. Subjek tunggal tetap ditentukan oleh 'The chief executive officer' (is)."
+            }
+        ];
+
+        // ================= STATE MANAGEMENT =================
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let timerInterval = null;
+        let timeLeft = 1200; // 20 Menit total waktu kuis
+        let userAnswersHistory = []; 
+        let hasAnsweredCurrent = false;
+
+        // Stats tracking in LocalStorage
+        let appStats = {
+            highScore: 0,
+            attempts: 0,
+            history: []
+        };
+
+        // Load Persistent Stats
+        function loadStats() {
+            const saved = localStorage.getItem('apex_english_stats');
+            if (saved) {
+                appStats = JSON.parse(saved);
+            }
+            updateDashboardStats();
+        }
+
+        function saveStats() {
+            localStorage.setItem('apex_english_stats', JSON.stringify(appStats));
+            updateDashboardStats();
+        }
+
+        function updateDashboardStats() {
+            document.getElementById('stat-high-score').innerText = `${appStats.highScore}%`;
+            document.getElementById('stat-attempts').innerText = `${appStats.attempts} times`;
+            
+            // Rank evaluation simple math logic
+            let rank = "Unranked";
+            if (appStats.highScore >= 90) rank = "Elite Expert";
+            else if (appStats.highScore >= 70) rank = "Advanced Speaker";
+            else if (appStats.highScore > 0) rank = "Intermediate Learner";
+            document.getElementById('stat-rank').innerText = rank;
+
+            // Render history component cards
+            const container = document.getElementById('history-container');
+            if (appStats.history.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">Belum ada riwayat pengerjaan.</p>`;
+            } else {
+                container.innerHTML = appStats.history.slice().reverse().map(item => `
+                    <div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
+                        <div>
+                            <p class="font-bold text-slate-700 dark:text-slate-300">Score: ${item.score}%</p>
+                            <p class="text-slate-400 text-[10px]">${item.date}</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded font-semibold ${item.score >= 70 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400'}">
+                            ${item.score >= 70 ? 'Passed' : 'Review'}
+                        </span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ================= SCREEN CHANGING LOGIC =================
+        function showDashboard() {
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            clearInterval(timerInterval);
+        }
+
+        function startQuiz() {
+            // Randomize questions set sequence clone array
+            currentQuestions = [...questionPool].sort(() => 0.5 - Math.random());
+            currentIndex = 0;
+            score = 0;
+            timeLeft = 1200; // Reset countdown time
+            hasAnsweredCurrent = false;
+            userAnswersHistory = [];
+
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+
+            renderQuestion();
+            startTimer();
+        }
+
+        // ================= TIMER ENGINE =================
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                } else {
+                    let minutes = Math.floor(timeLeft / 60);
+                    let seconds = timeLeft % 60;
+                    document.getElementById('timer-display').innerText = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        // ================= RENDER INTERFACE ENGAGEMENT =================
+        function renderQuestion() {
+            hasAnsweredCurrent = false;
+            const qData = currentQuestions[currentIndex];
+
+            // Update state metrics visual representations
+            document.getElementById('question-counter').innerText = `Q. ${currentIndex + 1}/${currentQuestions.length}`;
+            const progressPct = ((currentIndex) / currentQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+
+            // Setup custom badges types
+            document.getElementById('question-tag').innerText = qData.category;
+
+            // Handle Context Box block for reading texts paragraphs
+            const contextBox = document.getElementById('reading-context-box');
+            if (qData.context) {
+                contextBox.innerText = qData.context;
+                contextBox.classList.remove('hidden');
+            } else {
+                contextBox.classList.add('hidden');
+            }
+
+            // Set main text question title heading
+            document.getElementById('question-text').innerText = qData.question;
+
+            // Reset interaction navigation button footer element 
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "px-6 py-3 bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-semibold rounded-xl transition-all flex items-center gap-2 cursor-not-allowed";
+
+            // Hide descriptive expansion answer box
+            document.getElementById('explanation-box').classList.add('hidden');
+
+            // Map standard answer buttons layouts
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "option-node w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-start gap-3 group";
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-blue-100 group-hover:text-blue-600 dark:group-hover:bg-blue-950 transition-colors">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span class="pt-0.5 leading-snug">${opt}</span>
+                `;
+                btn.onclick = () => handleAnswerSelect(idx);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // ================= SELECTION VALIDATION ACTIONS =================
+        function handleAnswerSelect(selectedIndex) {
+            if (hasAnsweredCurrent) return; // Prevent multiple selection attempts
+            hasAnsweredCurrent = true;
+
+            const qData = currentQuestions[currentIndex];
+            const isCorrect = (selectedIndex === qData.correct);
+
+            if (isCorrect) {
+                score++;
+                AudioFX.playCorrect();
+            } else {
+                AudioFX.playWrong();
+            }
+
+            // Highlighting colors responses layout changes styling node
+            const optionElements = document.getElementsByClassName('option-node');
+            
+            // Loop updates UI status response coloring modules elements
+            for (let i = 0; i < optionElements.length; i++) {
+                optionElements[i].onclick = null; // Disable event clicking
+                optionElements[i].classList.remove('hover:bg-slate-50', 'dark:hover:bg-slate-800/50', 'group');
+                
+                let numBadge = optionElements[i].querySelector('span');
+
+                if (i === qData.correct) {
+                    // Golden Correct green response classes styling
+                    optionElements[i].classList.add('border-emerald-500', 'bg-emerald-50/50', 'dark:bg-emerald-950/20', 'text-emerald-900', 'dark:text-emerald-300');
+                    numBadge.classList.add('bg-emerald-500', 'text-white', 'dark:bg-emerald-600');
+                    numBadge.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                } else if (i === selectedIndex && !isCorrect) {
+                    // Damaging Incorrect red response classes styling
+                    optionElements[i].classList.add('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20', 'text-rose-900', 'dark:text-rose-300');
+                    numBadge.classList.add('bg-rose-500', 'text-white', 'dark:bg-rose-600');
+                    numBadge.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+                }
+            }
+
+            // Expose the analysis text box area
+            const expBox = document.getElementById('explanation-box');
+            const expTitle = document.getElementById('explanation-title');
+            const expText = document.getElementById('explanation-text');
+
+            expBox.classList.remove('hidden');
+            expText.innerText = qData.explanation;
+
+            if (isCorrect) {
+                expTitle.className = "flex items-center gap-2 font-bold text-sm text-emerald-600 dark:text-emerald-400";
+                expTitle.innerHTML = `<i class="fa-solid fa-circle-check text-base"></i> Correct Answer Analysis`;
+            } else {
+                expTitle.className = "flex items-center gap-2 font-bold text-sm text-rose-600 dark:text-rose-400";
+                expTitle.innerHTML = `<i class="fa-solid fa-circle-exclamation text-base"></i> Incorrect Answer Analysis`;
+            }
+
+            // Unlock next action button navigation control
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/10 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer";
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function confirmExit() {
+            if (confirm("Apakah kamu yakin ingin keluar dari sesi latihan ini? Progress pengerjaan saat ini tidak akan disimpan.")) {
+                showDashboard();
+            }
+        }
+
+        // ================= COMPLETION FINAL ENGINE SUMMARY =================
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            
+            const totalQuestions = currentQuestions.length;
+            const finalScorePct = Math.round((score / totalQuestions) * 100);
+
+            // Compute elapsed analytical timelines clocks metrics
+            let totalSpentSeconds = 1200 - timeLeft;
+            let mSpent = Math.floor(totalSpentSeconds / 60);
+            let sSpent = totalSpentSeconds % 60;
+            document.getElementById('result-time').innerText = `${mSpent.toString().padStart(2, '0')}:${sSpent.toString().padStart(2, '0')}`;
+
+            // Push final records stats storage
+            appStats.attempts++;
+            if (finalScorePct > appStats.highScore) {
+                appStats.highScore = finalScorePct;
+            }
+
+            // Formatted current date calendar timeline string configurations
+            const optDate = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+            const timestampStr = new Date().toLocaleDateString('en-US', optDate);
+            appStats.history.push({
+                score: finalScorePct,
+                date: timestampStr
+            });
+
+            saveStats();
+
+            // Set layout elements strings details indicators metrics view components
+            document.getElementById('result-score').innerText = finalScorePct;
+            document.getElementById('result-accuracy').innerText = `${score}/${totalQuestions}`;
+
+            const badge = document.getElementById('result-badge');
+            if (finalScorePct >= 85) {
+                badge.className = "py-2 px-4 bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400 rounded-xl text-xs font-bold inline-block";
+                badge.innerText = "Excellent! Fluent Proficiency";
+            } else if (finalScorePct >= 65) {
+                badge.className = "py-2 px-4 bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-400 rounded-xl text-xs font-bold inline-block";
+                badge.innerText = "Good Job! Solid Intermediate Capabilities";
+            } else {
+                badge.className = "py-2 px-4 bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-400 rounded-xl text-xs font-bold inline-block";
+                badge.innerText = "Needs Review! Keep Practicing Basics";
+            }
+
+            // Swap interface screens nodes display styles toggles
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('results-view').classList.remove('hidden');
+        }
+
+        // ================= DARK MODE UTILS THEME SYSTEM =================
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        // Check system settings default values preference keys caches
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.className = "fa-solid fa-sun text-lg";
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeIcon.className = "fa-solid fa-moon text-lg";
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                themeIcon.className = "fa-solid fa-moon text-lg";
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                themeIcon.className = "fa-solid fa-sun text-lg";
+            }
+        });
+
+        // Initialize parameters routines on startup window processes load lifecycle hooks
+        window.onload = () => {
+            loadStats();
+        };
+    </script>
+</body>
+</html>
